@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+:root {
+  /* ── EliteInnova locked palette ── */
+  --trust-blue: #1D4ED8;
+  --soft-gray: #F1F5F9;
+  --pure-white: #FFFFFF;
+  --navy-ink: #0F172A;
+  --slate-600: #475569;
+  --slate-300: #CBD5E1;
+
+  /* ── shadcn token mapping ── */
+  --background: var(--soft-gray);
+  --foreground: var(--navy-ink);
+  --primary: var(--trust-blue);
+  --primary-foreground: var(--pure-white);
+  --secondary: var(--pure-white);
+  --secondary-foreground: var(--navy-ink);
+  --muted: var(--slate-300);
+  --muted-foreground: var(--slate-600);
+  --border: var(--slate-300);
+  --ring: var(--trust-blue);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0B1220;
+  --foreground: #F1F5F9;
+  --primary: #3B82F6;
+  --primary-foreground: #0B1220;
+  --secondary: #1E293B;
+  --secondary-foreground: #F1F5F9;
+  --muted: #334155;
+  --muted-foreground: #94A3B8;
+  --border: #334155;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-trust-blue: var(--trust-blue);
+  --color-soft-gray: var(--soft-gray);
+  --color-pure-white: var(--pure-white);
+  --color-navy-ink: var(--navy-ink);
+  --color-slate-600: var(--slate-600);
+  --color-slate-300: var(--slate-300);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes technology-wave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+}
+
+.technology-marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.technology-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+.technology-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.technology-wave {
+  animation: technology-wave 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-marquee-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .technology-wave {
+    animation: none;
+  }
+
+  .technology-marquee-group {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .technology-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
